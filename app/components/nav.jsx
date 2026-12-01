@@ -94,7 +94,7 @@ export default function Nav({ practiceAreas = [], serviceAreas = [] }) {
               >
                 <Link
                   className={styles.dropdownItem}
-                  href="../criminal-defense"
+                  href="/criminal-defense"
                   onClick={() => setOpenDropdown(null)}
                   style={{ color: "red" }}
                 >
