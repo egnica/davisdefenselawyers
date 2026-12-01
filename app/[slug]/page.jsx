@@ -29,14 +29,6 @@ const serviceAreas = Location.areas || [];
 
 const SITE_URL = "https://www.davisdefenselawyers.com";
 
-function normalizeSchemaDate(dateString) {
-  if (!dateString) return undefined;
-
-  if (dateString.includes("T")) return dateString;
-
-  return `${dateString}T00:00:00+00:00`;
-}
-
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -214,7 +206,7 @@ function buildBreadcrumbsJsonLd(area, slug) {
   };
 }
 
-function buildLocalSeoJsonLd(area, practice, slug, video) {
+function buildLocalSeoJsonLd(area, practice, slug) {
   const pageUrl = `${SITE_URL}/${slug}`;
   const locationUrl = `${SITE_URL}/locations/${area.slug}`;
   const title = getLocalSeoH1(area, practice);
@@ -306,24 +298,6 @@ function buildLocalSeoJsonLd(area, practice, slug, video) {
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
       })),
-    });
-  }
-
-  if (video) {
-    graph.push({
-      "@type": "VideoObject",
-      "@id": `${pageUrl}#video`,
-      name: video.title,
-      description: video.description,
-      thumbnailUrl: [video.thumbnail],
-      uploadDate: normalizeSchemaDate(video.uploadDate),
-      duration: video.duration,
-      contentUrl: video.videoUrl,
-      ...(video.youtubeId
-        ? { embedUrl: `https://www.youtube.com/embed/${video.youtubeId}` }
-        : {}),
-      mainEntityOfPage: { "@id": webpageId },
-      publisher: { "@id": `${SITE_URL}/#firm` },
     });
   }
 
@@ -482,7 +456,7 @@ function LocalResources({ area }) {
 function LocalSeoPage({ area, practice, slug }) {
   const title = getLocalSeoH1(area, practice);
   const video = videos.find((item) => practice.slug === item.practiceArea);
-  const jsonLd = buildLocalSeoJsonLd(area, practice, slug, video);
+  const jsonLd = buildLocalSeoJsonLd(area, practice, slug);
   const contentBlocks = getLocalSeoContentBlocks(practice);
   const faq = getLocalSeoFaq(practice);
   const copy = getLocalSeoCopy(area, practice);
